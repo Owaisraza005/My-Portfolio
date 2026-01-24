@@ -50,11 +50,9 @@
     <div class="container">
         <div class="hero-content">
             <div class="profile-container">
-                {% if home.profile_image %}
-                    <img src="{{ home.profile_image.url }}" alt="Owais" class="profile-photo">
-                {% else %}
-                    <img src="{% static 'image/owaisraza.webp' %}" alt="Default" class="profile-photo">
-                {% endif %}
+        
+                <img src="{% static 'image/owaisraza.webp' %}" alt="Default" class="profile-photo">
+                
             </div>
 
             <div class="hero-text">
@@ -70,9 +68,9 @@
                     <a href="#projects" class="btn btn-primary">View Work</a>
                     <a href="{{ home.github_url }}" class="btn btn-outline">GitHub</a>
                     <a href="{{ home.linkedin_url }}" class="btn btn-outline">LinkedIn</a>
-                    {% if home.resume_file %}
-                        <a href="{{ home.resume_file.url }}" class="btn btn-outline" target="_blank">My Resume</a>
-                    {% endif %}
+                    
+                    <a href="{% static 'image/resume.pdf' %}" class="btn btn-outline" target="_blank">My Resume</a>
+    
                 </div>
             </div>
         </div>

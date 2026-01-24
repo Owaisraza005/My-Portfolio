@@ -76,10 +76,8 @@ class Home(models.Model):
     main_title_white = models.CharField(max_length=200, default="Building the Future")
     main_title_gradient = models.CharField(max_length=200, default="with Intelligence")
     description = models.TextField()
-    profile_image = models.ImageField(upload_to='profile/', blank=True, null=True)
     github_url = models.URLField(blank=True, null=True)
     linkedin_url = models.URLField(blank=True, null=True)
-    resume_file = models.FileField(upload_to='resume/', blank=True, null=True)
 
     class Meta:
         verbose_name_plural = "Home Section"
