@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owais | Portfolio</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            {% if name %}
+            <a href="#" class="logo">{{ name.portfolio_name }}<span>.</span></a>
+            {% endif %}
+            <button class="menu-btn" id="menuBtn">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+    {% if messages %}
+    {% for message in messages %}
+    <div id="message" class="alert alert-{{ message.tags }}">
+        {{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+    <!-- Home Section -->
+  
+    <section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <div class="profile-container">
+                {% if home.profile_image %}
+                    <img src="{{ home.profile_image.url }}" alt="Owais" class="profile-photo">
+                {% else %}
+                    <img src="{% static 'image/owaisraza.webp' %}" alt="Default" class="profile-photo">
+                {% endif %}
+            </div>
+
+            <div class="hero-text">
+                <div class="badge">
+                    <i data-lucide="code-2" style="width: 16px; margin-right: 8px;"></i>
+                    {{ home.badge_text|default:"A.I Student" }}
+                </div>
+                <h1>{{ home.main_title_white }}<br> 
+                    <span class="gradient-text">{{ home.main_title_gradient }}</span>
+                </h1>
+                <p>{{ home.description }}</p>
+                <div>
+                    <a href="#projects" class="btn btn-primary">View Work</a>
+                    <a href="{{ home.github_url }}" class="btn btn-outline">GitHub</a>
+                    <a href="{{ home.linkedin_url }}" class="btn btn-outline">LinkedIn</a>
+                    {% if home.resume_file %}
+                        <a href="{{ home.resume_file.url }}" class="btn btn-outline" target="_blank">My Resume</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <span class="section-subtitle">About Me</span>
+            
+            {% if about %}
+                <h2 class="section-title">{{ about.about_heading }}</h2>
+                <div style="max-width: 800px; color: var(--text-muted); margin-top: 25px;">
+                    <p style="margin-bottom: 20px; font-size: 1.1rem;">
+                        {{ about.short_description }}
+                    </p>
+                    <p style="font-size: 1.1rem;">
+                        {{ about.extra_details }}
+                    </p>
+                </div>
+            {% else %}
+                <p>Owais raza About info is Coming Soon.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Education Section -->
+     <section class="section" id="education">
+        <div class="container">
+            <span class="section-subtitle">Academic Background</span>
+            <h2 class="section-title">Education</h2>
+
+            <div style="margin-top: 40px;">
+                {% for edu in education_items %}
+                <div class="card" style="margin-bottom: 25px;">
+                    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 15px;">
+                        <h3 style="margin-bottom: 0;">{{ edu.degree }}</h3>
+                        <span class="tag" style="background: rgba(59, 130, 246, 0.1); color: #60a5fa; border:none;">
+                            {{ edu.year_range }}
+                        </span>
+                    </div>
+                    <p style="color: var(--accent); font-weight: 700; margin-bottom: 10px;">{{ edu.institute }}</p>
+                    <p style="margin-bottom: 15px;">{{ edu.result }}</p>
+                    
+                    {% if edu.coursework %}
+                    <p style="font-size: 0.9rem; border-top: 1px solid var(--card-border); padding-top: 15px; margin-bottom: 0;">
+                        Relevant Coursework: {{ edu.coursework }}
+                    </p>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <p>Education details coming soon...</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="container">
+            <span class="section-subtitle">Portfolio</span>
+            <h2 class="section-title">Key Projects</h2>
+
+            <div class="grid" style="margin-top: 40px;">
+                {% for project in projects %}
+                <div class="card">
+                    <div style="margin-bottom: 20px; color: {{ project.color_hex }};">
+                        <i data-lucide="{{ project.icon_name }}" width="40" height="40"></i>
+                    </div>
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description }}</p>
+                    <div class="tags">
+                        {% if project.source_code_link %}
+                        <a href="{{ project.source_code_link }}" target="_blank"><span class="tag">Source
+                                Code</span></a>
+                        {% endif %}
+                        {% if project.view_live_link %}
+                        <a href="{{ project.view_live_link }}" target="_blank"><span class="tag">View Live</span></a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                <p>No projects added yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+        <div class="container">
+            <span class="section-subtitle">Expertise</span>
+            <h2 class="section-title">Technical Skills</h2>
+
+            <div class="grid">
+                {% for category in skill_categories %}
+                <div class="card">
+                    <h3>{{ category.name }}</h3>
+                    <div class="tags">
+
+                        {% for skill in category.skills.all %}
+                        <span class="tag">{{ skill.name }}</span>
+                        {% endfor %}
+
+                    </div>
+                </div>
+                {% empty %}
+                <p>No Skills added yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact" style="padding-bottom: 100px;">
+        <div class="container">
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <span class="section-subtitle">Get In Touch</span>
+                    <h2 class="section-title">Let's chat.</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 40px; font-size: 1.1rem;">
+                        Have a project in mind or just want to say hi? I'm always open to discussing new opportunities
+                        and cool ideas.
+                    </p>
+
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="icon-box">
+                                <i data-lucide="mail"></i>
+                            </div>
+                            <div>
+                                <span style="color: var(--text-muted); display: block; font-size: 0.85rem;">Email me
+                                    at</span>
+                                <a href="mailto:mohammadowaisraza12@gmail.com">mohammadowaisraza12@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="icon-box">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+                            <div>
+                                <span
+                                    style="color: var(--text-muted); display: block; font-size: 0.85rem;">Location</span>
+                                <span>India</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-box">
+
+                    <form class="contact-form" method="POST" action="contact">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" class="form-input" name="name" placeholder="Enter Your Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-input" name="email" placeholder="Enter Your Mail Id">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea class="form-input" rows="4" name="message"
+                                placeholder="Your message..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Owais. Built with <span style="color: var(--accent);">♥</span> and Code.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'Script/script.js' %}"></script>
+
+</body>
+
+</html>
